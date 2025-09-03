@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simple GPT Client</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Simple GPT Client(local)</h1>
+        <div class="status small" id="status"></div>
+    </header>
+
+    <main>
+        <div class="card" role="group" aria-labelledby="cfg-title">
+            <div class="section">
+                <div class="topbar">
+                    <strong id="cfg-title">Налаштування</strong>
+                    <span class="spacer"></span>
+                    <button class="secondary" id="testBtn" title="Тест-запит">Тест</button>
+                    <button class="secondary" id="clearHistoryBtn" title="Очистити історію">Очистити історію</button>
+                </div>
+                <div class="row cols-2" style="margin-top:12px;">
+                    <div>
+                        <label for="apiKey">OpenAI API Key</label>
+                        <input type="password" id="apiKey" placeholder="sk-..." autocomplete="off" />
+                        <div class="checkbox" style="margin-top:8px;">
+                            <input type="checkbox" id="rememberKey" />
+                            <label for="rememberKey" style="margin:0;">Зберігати ключ у цьому браузері</label>
+                        </div>
+                        <div class="hint">Ключ зберігається локально у <code class="k">localStorage</code> (не на
+                            сервері).</div>
+                    </div>
+                    <div>
+                        <label for="model">Модель</label>
+                        <select id="model">
+                            <option value="gpt-5" selected>gpt-GPT-5</option>
+                            <option value="gpt-4.1-mini">gpt-4.1-mini</option>
+                            <option value="gpt-4o-mini">gpt-4o-mini</option>
+                            <option value="o3-mini">o3-mini (reasoning)</option>
+                        </select>
+                        <div class="hint">Можеш змінити під свої тарифи/доступні моделі.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <strong>Запит</strong>
+                <textarea id="prompt" placeholder="Напиши свій запит до GPT..."></textarea>
+                <div class="controls" style="margin-top:10px;">
+                    <button id="sendBtn">Надіслати</button>
+                    <button class="secondary" id="clearBtn">Очистити</button>
+                    <span class="status" id="runStatus"></span>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="topbar">
+                    <strong>Відповідь</strong>
+                    <span class="spacer"></span>
+                    <button class="secondary" id="copyBtn">Копіювати</button>
+                </div>
+                <div id="output" class="output" aria-live="polite"></div>
+                <details style="margin-top:10px;">
+                    <summary>Деталі відповіді (JSON)</summary>
+                    <pre id="raw" class="output" style="min-height:auto;"></pre>
+                </details>
+            </div>
+
+            <div class="section">
+                <strong>Історія (останні 10)</strong>
+                <div id="historyBox" class="history"></div>
+            </div>
+        </div>
+
+        <p class="small" style="margin-top:12px;">
+            Порада з безпеки: не ділись своїм API-ключем. У цьому демо ключ використовується лише в твоєму браузері.
+        </p>
+    </main>
+
+    <footer>
+        Застосунок без серверної частини. Працює з <code class="k">/v1/responses</code> OpenAI через <code
+            class="k">fetch</code>.
+    </footer>
+
+    <script src="./index.js"></script>
+</body>
+
+</html>
